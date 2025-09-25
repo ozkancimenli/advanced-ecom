@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# Advanced React E-Commerce (FakeStoreAPI)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A demo shop built with **React + TypeScript + Vite**, **Redux Toolkit** (cart + sessionStorage),
+and **React Query** (products/categories) using **FakeStoreAPI**.
 
-Currently, two official plugins are available:
+## ✨ Features
+- Product list (title, price, category, description, rating, image)
+- Dynamic category dropdown (from API)
+- Image fallback for broken URLs
+- Add to Cart from listing
+- Cart page: quantity update, remove, totals (count & price)
+- Session persistence via sessionStorage
+- Checkout simulation (clears Redux + storage)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧱 Tech Stack
+- React, TypeScript, Vite
+- Redux Toolkit, React-Redux
+- @tanstack/react-query (+ Devtools)
+- axios
+- react-router-dom
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ▶️ Run Locally
+```bash
+npm i
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+🧠 Architecture
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+/api/fakestore.ts → React Query fetchers & keys
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+/features/cart/cartSlice.ts → cart state + sessionStorage
+
+/pages/Home.tsx → categories + products (React Query)
+
+/pages/Cart.tsx → cart operations + totals
+
+/components/ProductCard.tsx → fallback image + add to cart
+
+🔎 Notes
+
+API: https://fakestoreapi.com/
+
+Fallback image: https://via.placeholder.com/
